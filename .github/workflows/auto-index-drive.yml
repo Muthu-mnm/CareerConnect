@@ -1,0 +1,28 @@
+name: Weekly Google Drive Auto-Index
+
+on:
+  schedule:
+    # Runs every Sunday at 02:00 UTC (07:30 AM IST)
+    - cron: '0 2 * * 0'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  auto-index:
+    name: Sync New Drive Company Folders
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - name: Run autoIndexDrive.js
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
+        run: node autoIndexDrive.js

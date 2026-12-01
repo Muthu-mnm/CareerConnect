@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (never commit secrets!)
+.env
+server/.env
+client/.env
+
+# Production builds
+client/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
