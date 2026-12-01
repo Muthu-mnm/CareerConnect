@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X, ExternalLink, Flag, ChevronRight } from 'lucide-react';
+import { API_BASE } from '../api';
 
 export default function DrivePreviewModal({ item, onClose }) {
   const [reported, setReported] = useState(false);
@@ -34,7 +35,7 @@ export default function DrivePreviewModal({ item, onClose }) {
   const handleReportBroken = async () => {
     if (reported || !item._id) return;
     try {
-      await fetch(`/api/experiences/${item._id}/report-broken`, { method: 'PATCH' });
+      await fetch(`${API_BASE}/api/experiences/${item._id}/report-broken`, { method: 'PATCH' });
       setReported(true);
     } catch {
       // Ignore network errors on optional report

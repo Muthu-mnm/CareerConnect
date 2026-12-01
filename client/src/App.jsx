@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Search, BookOpen, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { API_BASE } from './api';
 import Navbar from './components/Navbar';
 import ExperienceCard from './components/ExperienceCard';
 import HubCard from './components/HubCard';
@@ -65,7 +66,7 @@ export default function App() {
       params.set('page', String(targetPage));
       params.set('limit', String(PAGE_SIZE));
 
-      const res = await fetch(`/api/experiences?${params.toString()}`);
+      const res = await fetch(`${API_BASE}/api/experiences?${params.toString()}`);
       const data = await res.json();
       setExperiences(data.items || []);
       setTotalExperiences(data.total || 0);
@@ -80,7 +81,7 @@ export default function App() {
 
   const fetchCompanies = async (q = '') => {
     try {
-      const res = await fetch(`/api/companies?q=${encodeURIComponent(q)}`);
+      const res = await fetch(`${API_BASE}/api/companies?q=${encodeURIComponent(q)}`);
       const data = await res.json();
       setCompanies(Array.isArray(data) ? data : []);
     } catch {
@@ -90,7 +91,7 @@ export default function App() {
 
   const fetchResources = async () => {
     try {
-      const res = await fetch('/api/resources');
+      const res = await fetch(`${API_BASE}/api/resources`);
       const data = await res.json();
       setResources(Array.isArray(data) ? data : []);
     } catch {
@@ -104,7 +105,7 @@ export default function App() {
       if (selectedCompanyId) params.set('companyId', selectedCompanyId);
       if (batchFilter) params.set('batchYear', batchFilter);
       if (deptFilter !== 'All') params.set('department', deptFilter);
-      const res = await fetch(`/api/trends?${params.toString()}`);
+      const res = await fetch(`${API_BASE}/api/trends?${params.toString()}`);
       const data = await res.json();
       setTrends({
         totalExperiences: data.totalExperiences || 0,

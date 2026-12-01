@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, AlertCircle } from 'lucide-react';
+import { API_BASE } from '../api';
 
 export default function SubmitExperienceModal({ isOpen, onClose, onSuccess }) {
   const [form, setForm] = useState({
@@ -29,7 +30,7 @@ export default function SubmitExperienceModal({ isOpen, onClose, onSuccess }) {
         department: [form.department],
       };
 
-      const res = await fetch('/api/experiences', {
+      const res = await fetch(`${API_BASE}/api/experiences`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

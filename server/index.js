@@ -26,10 +26,15 @@ app.use(
   })
 );
 
-// Allow requests from the React dev server (or deployed frontend)
+// Allow requests from the React dev server or comma-separated deployed frontends
+const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    origin: allowedOrigins,
   })
 );
 
