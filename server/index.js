@@ -14,9 +14,10 @@ connectDB();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Security headers: allow Google Drive & Docs in <iframe> previews
+// Security headers: allow Google Drive & Docs in <iframe> previews and cross-origin API reads
 app.use(
   helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
     contentSecurityPolicy: {
       directives: {
         ...helmet.contentSecurityPolicy.getDefaultDirectives(),
@@ -26,15 +27,24 @@ app.use(
   })
 );
 
-// Allow requests from the React dev server or comma-separated deployed frontends
+// Allow requests from configured origins and any *.vercel.app deployment URL
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
   .split(',')
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin(origin, callback) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
   })
 );
 
