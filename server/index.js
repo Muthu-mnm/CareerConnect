@@ -41,6 +41,11 @@ app.use(
 // Parse incoming JSON request bodies
 app.use(express.json());
 
+// Root status route
+app.get('/', (req, res) => {
+  res.json({ name: 'TCE CareerConnect API', status: 'ok', health: '/health' });
+});
+
 // Health check endpoint (useful for Render/Railway cold-start checks)
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
